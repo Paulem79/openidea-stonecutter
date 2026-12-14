@@ -1,0 +1,157 @@
+id = "net.paulem.stonecutter"
+name = "Stonecutter Dev"
+version = "0.1.0"
+description = "Stonecutter multi-version development support for OpenIDEA: Stitcher in-comment language highlighting, diagnostics, completion, hover, inlay hints, quick fixes, version switching, and VCS commit checks."
+authors = ["Paulem"]
+homepage = "https://stonecutter.kikugie.dev/"
+license = "MIT"
+categories = ["languages", "tools"]
+icon = "icons/stonecutter.svg"
+icon-dark = "icons/stonecutter_dark.svg"
+engines.openidea = "^1.22"
+wasm = "dist/plugin.wasm"
+activation = [
+  "on-startup-finished",
+  "on-event:file-opened",
+  "on-event:file-saved",
+  "on-event:files-changed",
+  "on-event:editor-focused",
+]
+
+[capabilities]
+required = ["project.read", "editor.read", "events", "storage"]
+optional = ["vcs.read", "process:gradlew", "process:gradle", "clipboard"]
+
+[capabilities.reasons]
+"project.read" = "Reads stonecutter.gradle[.kts], settings.gradle[.kts], and project files to discover versions, constants, swaps, and dependencies."
+"editor.read" = "Reads open editor documents for Stonecutter comment analysis and quick actions."
+"events" = "Refreshes active Stonecutter versions and status bar indicators when project files or editors change."
+"storage" = "Persists Stonecutter plugin preferences such as active version commit check mode."
+"vcs.read" = "Checks whether the active Stonecutter version matches the VCS version before committing."
+"process:gradlew" = "Runs the project's Gradle wrapper to switch active Stonecutter versions and execute chiseled tasks."
+"process:gradle" = "Fallback Gradle executable for switching active Stonecutter versions when no wrapper is available."
+"clipboard" = "Copies Gradle version-switch commands when Gradle execution is declined."
+
+[[contributes.providers]]
+kinds = [
+  "completion",
+  "code-actions",
+  "definition",
+  "line-markers",
+  "semantic-tokens",
+  "hover",
+  "inlay-hints",
+  "diagnostics",
+  "folding",
+  "document-highlights",
+  "gutter-actions",
+  "rename",
+]
+languages = ["*"]
+
+[[contributes.statusBar]]
+id = "stonecutter-version"
+text = "SC"
+icon = "icons/stonecutter.svg"
+iconDark = "icons/stonecutter_dark.svg"
+tooltip = "Stonecutter Active Version"
+command = "switch-version"
+align = "right"
+priority = 200
+
+[[contributes.views]]
+id = "stonecutter-panel"
+title = "Stonecutter"
+icon = "icons/stonecutter.svg"
+location = "right"
+
+[[contributes.runAnything]]
+prefix = "stonecutter"
+title = "Stonecutter"
+
+[[contributes.runAnything]]
+prefix = "sc"
+title = "Stonecutter (short)"
+
+[[contributes.commitChecks]]
+id = "active-version-check"
+title = "Stonecutter: Active version matches VCS version"
+
+[[contributes.commands]]
+id = "switch-version"
+title = "Stonecutter: Switch Active Version..."
+category = "Stonecutter"
+icon = "icons/stonecutter.svg"
+
+[[contributes.commands]]
+id = "switch-to"
+title = "Stonecutter: Switch to Version"
+category = "Stonecutter"
+hidden = true
+
+[[contributes.commands]]
+id = "next-version"
+title = "Stonecutter: Switch to Next Version"
+category = "Stonecutter"
+
+[[contributes.commands]]
+id = "prev-version"
+title = "Stonecutter: Switch to Previous Version"
+category = "Stonecutter"
+
+[[contributes.commands]]
+id = "reset-version"
+title = "Stonecutter: Reset Active Version to VCS"
+category = "Stonecutter"
+
+[[contributes.commands]]
+id = "refresh"
+title = "Stonecutter: Refresh Project Configuration"
+category = "Stonecutter"
+
+[[contributes.commands]]
+id = "chiseled-build"
+title = "Stonecutter: Run Chiseled Build"
+category = "Stonecutter"
+
+[[contributes.commands]]
+id = "evaluate-expression"
+title = "Stonecutter: Evaluate Stitcher Expression..."
+category = "Stonecutter"
+
+[[contributes.commands]]
+id = "toggle-commit-check"
+title = "Stonecutter: Toggle Active Version Commit Check"
+category = "Stonecutter"
+
+[[contributes.menus]]
+menu = "tools"
+command = "switch-version"
+
+[[contributes.menus]]
+menu = "tools"
+command = "reset-version"
+
+[[contributes.menus]]
+menu = "tools"
+command = "refresh"
+
+[[contributes.menus]]
+menu = "editor.context"
+command = "switch-version"
+submenu = "Stonecutter"
+
+[[contributes.menus]]
+menu = "editor.context"
+command = "evaluate-expression"
+submenu = "Stonecutter"
+
+[[contributes.menus]]
+menu = "editor.context"
+command = "refresh"
+submenu = "Stonecutter"
+
+[[contributes.keymaps]]
+command = "switch-version"
+key = "Ctrl+Alt+S"
+mac = "Meta+Alt+S"
