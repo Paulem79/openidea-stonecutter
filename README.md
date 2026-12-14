@@ -27,3 +27,16 @@ cargo test                       # run unit tests against the mock host
 openidea-plugin build            # compile dist/plugin.wasm and validate the package
 openidea-plugin link             # load this folder in OpenIDEA (Settings › Plugins)
 ```
+
+## Capabilities & Permissions
+
+- **Required (Low risk)**:
+  - `project.read`: Reads `settings.gradle[.kts]`, `stonecutter.gradle[.kts]`, `build.gradle[.kts]`, and `versions/*/gradle.properties` to discover versions, constants, swaps, and dependencies.
+  - `editor.read`: Reads open editor documents for Stitcher comment analysis and quick actions.
+  - `events`: Refreshes Stonecutter metadata and the status bar when project files or active editors change.
+  - `storage`: Persists plugin preferences (such as enabling/disabling the before-commit active version check).
+- **Optional**:
+  - `process:gradlew` *(High risk)*: Runs the project's Gradle wrapper (`Set active project to <version>`, `Reset active project`, `chiseledBuild`) when switching active Stonecutter versions or running builds. If declined, the plugin degrades gracefully and shows/copies the Gradle command to run manually.
+  - `process:gradle` *(High risk)*: Fallback Gradle executable when no project wrapper is available.
+  - `vcs.read` *(Low risk)*: Checks before committing whether the active Stonecutter version matches `vcsVersion`.
+  - `clipboard` *(Medium risk)*: Copies the Gradle switch command to the clipboard when Gradle execution permission is declined.
