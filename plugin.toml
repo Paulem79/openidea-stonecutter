@@ -1,10 +1,11 @@
-id = "net.paulem.stonecutter"
+id = "paulem.stonecutter"
 name = "Stonecutter Dev"
-version = "0.1.0"
+version = "1.0.0"
 description = "Stonecutter multi-version development support for OpenIDEA: Stitcher in-comment language highlighting, diagnostics, completion, hover, inlay hints, quick fixes, version switching, and VCS commit checks."
 authors = ["Paulem"]
-homepage = "https://stonecutter.kikugie.dev/"
+homepage = "https://github.com/Paulem79/openidea-stonecutter"
 license = "MIT"
+change-notes = "1.0.0 — Initial release: Stitcher in-comment language support (highlighting, diagnostics, completion, hover, inlay hints, quick fixes, folding, rename, go-to-definition), active version status bar dropdown, Stonecutter sidebar view, Run Anything (`stonecutter` / `sc`), and before-commit VCS version check."
 categories = ["languages", "tools"]
 icon = "icons/stonecutter.svg"
 icon-dark = "icons/stonecutter_dark.svg"

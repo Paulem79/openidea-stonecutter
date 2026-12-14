@@ -1,4 +1,4 @@
-# Stonecutter Dev for OpenIDEA (`net.paulem.stonecutter`)
+# Stonecutter Dev for OpenIDEA (`paulem.stonecutter`)
 
 Recreation for [OpenIDEA](https://github.com/l0ng-ai/openidea) of the official [Stonecutter Dev](https://plugins.jetbrains.com/plugin/25044-stonecutter-dev/) IntelliJ plugin (`stonecutter/intellij-plugin`).
 
