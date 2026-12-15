@@ -36,7 +36,14 @@ openidea-plugin link             # load this folder in OpenIDEA (Settings › Pl
   - `events`: Refreshes Stonecutter metadata and the status bar when project files or active editors change.
   - `storage`: Persists plugin preferences (such as enabling/disabling the before-commit active version check).
 - **Optional**:
-  - `process:gradlew` *(High risk)*: Runs the project's Gradle wrapper (`Set active project to <version>`, `Reset active project`, `chiseledBuild`) when switching active Stonecutter versions or running builds. If declined, the plugin degrades gracefully and shows/copies the Gradle command to run manually.
-  - `process:gradle` *(High risk)*: Fallback Gradle executable when no project wrapper is available.
+  - `process:gradlew` *(High risk)*: Runs the project's Gradle wrapper (`gradlew`) in the project root when you explicitly invoke one of the following actions:
+    - **Version switching** (Status Bar dropdown, *Switch Active Version…*, *Next/Previous Version*, Tool Window version double-click, inactive-branch gutter action, or Run Anything `stonecutter active <version>` / `sc active <version>`): runs `"Set active project to <version>"`.
+    - **Reset to VCS** (Status Bar menu, *Reset Active Version to VCS*, Tool Window *Reset to VCS* button, or Run Anything `sc reset`): runs `"Reset active project"`.
+    - **Chiseled build** (Status Bar menu, *Run Chiseled Build*, Tool Window *Chiseled Build* button, or Run Anything `sc chiseledBuild`): runs `chiseledBuild`.
+  - `process:gradle` *(High risk)*: Fallback to the system `gradle` executable for the same actions above if no project Gradle wrapper is found or `process:gradlew` is not granted.
   - `vcs.read` *(Low risk)*: Checks before committing whether the active Stonecutter version matches `vcsVersion`.
-  - `clipboard` *(Medium risk)*: Copies the Gradle switch command to the clipboard when Gradle execution permission is declined.
+  - `clipboard` *(Medium risk)*: Copies the `./gradlew ...` command to the clipboard when Gradle execution permission is declined.
+
+### Behavior if Gradle execution is declined
+
+If both `process:gradlew` and `process:gradle` are declined, the plugin never spawns any local process. All Stitcher language features (highlighting, diagnostics, completion, hover, inlay hints, quick fixes, folding, rename, go-to-definition), the Stonecutter tool window, and the before-commit check continue to work normally. Invoking a version switch, reset, or build action displays a notification with the exact `./gradlew ...` command to run manually (and copies it to the clipboard if `clipboard` is granted).
